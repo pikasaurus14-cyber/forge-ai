@@ -1,10 +1,10 @@
 {
-  "name": "forge-ai-game-graphics-studio",
-  "version": "1.0.0",
+  "name": "forge-ai-free",
+  "version": "2.0.0",
   "private": true,
-  "description": "AI-powered game graphics studio for generating game art and assets.",
-  "type": "module",
+  "description": "FORGE AI game graphics studio powered by Cloudflare Workers AI free allocation",
+  "main": "server.js",
   "scripts": { "start": "node server.js" },
-  "dependencies": { "express": "^4.21.2" },
-  "engines": { "node": ">=20" }
+  "engines": { "node": ">=18" },
+  "dependencies": { "express": "^4.21.2" }
 }
