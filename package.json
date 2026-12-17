@@ -1,0 +1,10 @@
+{
+  "name": "forge-ai-game-graphics-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-powered game graphics studio for generating game art and assets.",
+  "type": "module",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.21.2" },
+  "engines": { "node": ">=20" }
+}
