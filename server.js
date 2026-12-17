@@ -32,51 +32,41 @@ app.post('/api/generate', async (req, res) => {
   } = req.body || {};
 
   if (typeof prompt !== 'string' || !prompt.trim()) {
-    return res.status(400).json({
-      error: 'Write a description first.'
-    });
+    return res.status(400).json({ error: 'Write a description first.' });
   }
 
   if (prompt.length > 1500) {
-    return res.status(400).json({
-      error: 'Keep your description under 1500 characters.'
-    });
+    return res.status(400).json({ error: 'Keep your description under 1500 characters.' });
   }
 
   const fullPrompt =
     `High quality video game ${category}. ` +
     `Art style: ${style}. ${prompt.trim()}. ` +
-    'Professional game concept art, polished composition, ' +
-    'detailed, suitable for a video game.';
+    'Professional game concept art, polished composition, detailed, suitable for a video game.';
 
   try {
-    const submitResponse = await fetch(
-      `${HORDE_BASE}/generate/async`,
-      {
-        method: 'POST',
-        headers: hordeHeaders,
-        body: JSON.stringify({
-          prompt: fullPrompt,
-          params: {
-            n: 1,
-            width: 768,
-            height: 768,
-            steps: 25
-          },
-          nsfw: false,
-          censor_nsfw: true,
-          shared: true,
-          r2: true
-        })
-      }
-    );
+    const submitResponse = await fetch(`${HORDE_BASE}/generate/async`, {
+      method: 'POST',
+      headers: hordeHeaders,
+      body: JSON.stringify({
+        prompt: fullPrompt,
+        params: {
+          n: 1,
+          width: 512,
+          height: 512,
+          steps: 15
+        },
+        nsfw: false,
+        censor_nsfw: true,
+        shared: true,
+        r2: true
+      })
+    });
 
     const submitted = await submitResponse.json();
 
     if (!submitResponse.ok || !submitted.id) {
-      throw new Error(
-        submitted.message || 'Could not submit image request.'
-      );
+      throw new Error(submitted.message || 'Could not submit image request.');
     }
 
     const requestId = submitted.id;
@@ -85,15 +75,9 @@ app.post('/api/generate', async (req, res) => {
     while (Date.now() < deadline) {
       await new Promise(resolve => setTimeout(resolve, 5000));
 
-      const checkResponse = await fetch(
-        `${HORDE_BASE}/generate/check/${requestId}`,
-        {
-          headers: {
-            apikey: HORDE_KEY,
-            'Client-Agent': CLIENT_AGENT
-          }
-        }
-      );
+      const checkResponse = await fetch(`${HORDE_BASE}/generate/check/${requestId}`, {
+        headers: hordeHeaders
+      });
 
       const check = await checkResponse.json();
 
@@ -106,15 +90,9 @@ app.post('/api/generate', async (req, res) => {
       }
 
       if (check.done) {
-        const statusResponse = await fetch(
-          `${HORDE_BASE}/generate/status/${requestId}`,
-          {
-            headers: {
-              apikey: HORDE_KEY,
-              'Client-Agent': CLIENT_AGENT
-            }
-          }
-        );
+        const statusResponse = await fetch(`${HORDE_BASE}/generate/status/${requestId}`, {
+          headers: hordeHeaders
+        });
 
         const status = await statusResponse.json();
 
@@ -134,16 +112,9 @@ app.post('/api/generate', async (req, res) => {
           throw new Error('Could not download the image.');
         }
 
-        const buffer = Buffer.from(
-          await imageResponse.arrayBuffer()
-        );
-
-        const contentType =
-          imageResponse.headers.get('content-type') || 'image/png';
-
-        const mime = contentType.startsWith('image/')
-          ? contentType
-          : 'image/png';
+        const buffer = Buffer.from(await imageResponse.arrayBuffer());
+        const contentType = imageResponse.headers.get('content-type') || 'image/png';
+        const mime = contentType.startsWith('image/') ? contentType : 'image/png';
 
         return res.json({
           image: `data:${mime};base64,${buffer.toString('base64')}`,
@@ -159,7 +130,6 @@ app.post('/api/generate', async (req, res) => {
 
   } catch (err) {
     console.error('AI Horde error:', err);
-
     return res.status(502).json({
       error: err.message || 'Image generation failed.'
     });
@@ -171,4 +141,3 @@ const port = process.env.PORT || 3000;
 app.listen(port, () => {
   console.log(`FORGE AI running on port ${port}`);
 });
-
