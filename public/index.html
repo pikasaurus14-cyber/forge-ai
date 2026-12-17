@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101116">
+  <title>FORGE AI — Game Graphics Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">F</span><span>FORGE<span class="muted">.AI</span><small>GAME GRAPHICS STUDIO</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav active" data-view="create"><span>✳</span> Create asset</button>
+    <button class="nav" data-view="gallery"><span>▦</span> My gallery</button>
+    <div class="side-bottom">
+      <div class="engine-card"><span class="pulse"></span><div><b>IMAGE ENGINE</b><small id="engine-status">Checking connection…</small></div></div>
+      <div class="side-foot">BUILT FOR GAME CREATORS<br><span>UNREAL ENGINE · UNITY · GODOT</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><span class="eyebrow">YOUR CREATIVE WORKSHOP</span><h1 id="page-title">Create something legendary.</h1></div>
+      <div class="top-right"><span class="status-dot"></span><span>STUDIO MODE</span><div class="avatar">F</div></div>
+    </header>
+
+    <section id="create-view" class="workspace">
+      <div class="form-panel">
+        <div class="panel-heading"><div><span class="eyebrow">01 / CREATIVE BRIEF</span><h2>What are we making?</h2></div><span class="step">01</span></div>
+        <label for="prompt">DESCRIBE YOUR ASSET</label>
+        <textarea id="prompt" maxlength="1800" placeholder="A weathered stone lighthouse on a stormy northern coastline, designed for a cinematic open-world adventure game…"></textarea>
+        <div class="hint-row"><span>Be specific about shape, materials, lighting and mood.</span><span id="count">0 / 1800</span></div>
+
+        <div class="field-grid">
+          <div class="field"><label for="assetType">ASSET CATEGORY</label><select id="assetType">
+            <option>Character concept</option><option>Creature concept</option><option>Environment</option><option>Prop / 3D object</option><option>Seamless texture</option><option>Material study</option><option>2D sprite</option><option>Game icon</option><option>UI element</option><option>Weapon-free equipment prop</option><option>Vehicle concept</option><option>Loading screen</option>
+          </select></div>
+          <div class="field"><label for="style">ART DIRECTION</label><select id="style">
+            <option>Realistic AAA</option><option>Stylized 3D</option><option>Hand-painted</option><option>Pixel art</option><option>Low-poly</option><option>Anime</option><option>Comic book</option><option>Watercolor</option><option>Sci-fi</option><option>Fantasy</option>
+          </select></div>
+          <div class="field"><label for="aspect">CANVAS</label><select id="aspect"><option value="square">Square · 1:1</option><option value="landscape">Landscape · 3:2</option><option value="portrait">Portrait · 2:3</option></select></div>
+          <div class="field"><label for="quality">QUALITY</label><select id="quality"><option value="high">High detail</option><option value="medium">Balanced</option><option value="low">Fast draft</option></select></div>
+        </div>
+        <label class="check"><input type="checkbox" id="transparent"><span><b>Transparent background</b><small>Best for isolated icons, sprites and props. PNG output.</small></span></label>
+        <button id="generate" class="generate"><span>✳</span> Generate game asset <span class="arrow">↗</span></button>
+        <p class="fineprint">Generated images may take a little time. Image generation can use paid API credits.</p>
+      </div>
+
+      <div class="preview-panel">
+        <div class="preview-head"><div><span class="eyebrow">02 / OUTPUT</span><h2>Asset preview</h2></div><span class="live-tag"><i></i> LIVE CANVAS</span></div>
+        <div id="preview" class="preview">
+          <div class="empty-state"><div class="empty-icon">✳</div><h3>Your next game asset starts here.</h3><p>Write a brief, choose an art direction, and generate your first visual.</p><div class="empty-grid"><span>CHARACTERS</span><span>WORLDS</span><span>TEXTURES</span><span>ICONS</span></div></div>
+        </div>
+        <div id="result-actions" class="result-actions hidden"><span id="result-label">GENERATED ASSET</span><button id="download" class="download">↓ Download PNG</button></div>
+        <div id="message" class="message" role="status"></div>
+      </div>
+    </section>
+
+    <section id="gallery-view" class="gallery-view hidden">
+      <div class="gallery-intro"><span class="eyebrow">YOUR COLLECTION</span><h2>My gallery</h2><p>Your generated assets are saved in this browser on this device.</p></div>
+      <div id="gallery" class="gallery-grid"></div>
+    </section>
+    <footer>FORGE AI <span>·</span> CONCEPT ART TO GAME WORLDS <span class="footer-right">INDEPENDENT CREATOR TOOL</span></footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
